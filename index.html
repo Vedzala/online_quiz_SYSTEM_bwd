@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Quiz System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">Q</span><span>Quiz<span class="accent">Master</span></span></div>
+      <span class="tag">BCA Mini Project</span>
+    </header>
+
+    <section id="welcome-screen" class="panel welcome">
+      <div class="eyebrow">WELCOME TO QUIZMASTER</div>
+      <h1>Test your knowledge.<br><span class="accent">Learn something new.</span></h1>
+      <p class="intro">Answer 10 multiple-choice questions and check your score at the end.</p>
+      <div class="info-row">
+        <div><strong>10</strong><small>Questions</small></div>
+        <div><strong>10 min</strong><small>Time limit</small></div>
+        <div><strong>1</strong><small>Point each</small></div>
+      </div>
+      <label class="name-label" for="student-name">Your name</label>
+      <input id="student-name" type="text" maxlength="40" placeholder="Enter your name">
+      <button id="start-btn" class="primary-btn">Start Quiz <span aria-hidden="true">→</span></button>
+      <p id="name-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="quiz-screen" class="panel quiz-panel hidden">
+      <div class="quiz-heading">
+        <div><div class="eyebrow">GENERAL KNOWLEDGE</div><h2>Quiz in progress</h2></div>
+        <div class="timer" aria-live="polite">◷ <span id="timer">10:00</span></div>
+      </div>
+      <div class="progress-meta"><span id="question-count">Question 1 of 10</span><span id="progress-percent">10%</span></div>
+      <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+      <div class="question-area">
+        <h3 id="question-text"></h3>
+        <div id="options-container" class="options"></div>
+      </div>
+      <div class="quiz-footer">
+        <button id="prev-btn" class="secondary-btn">← Previous</button>
+        <button id="next-btn" class="primary-btn">Next question →</button>
+        <button id="submit-btn" class="primary-btn hidden">Submit quiz ✓</button>
+      </div>
+    </section>
+
+    <section id="result-screen" class="panel result-panel hidden">
+      <div class="result-icon">✓</div>
+      <div class="eyebrow">QUIZ COMPLETED</div>
+      <h1>Well done, <span id="result-name" class="accent">Student</span>!</h1>
+      <p class="intro" id="result-message">Here is your result.</p>
+      <div class="score-card">
+        <div><strong id="score">0/10</strong><small>Your score</small></div>
+        <div><strong id="percentage">0%</strong><small>Percentage</small></div>
+        <div><strong id="correct-count">0</strong><small>Correct answers</small></div>
+      </div>
+      <div class="result-actions">
+        <button id="review-btn" class="secondary-btn">Review answers</button>
+        <button id="restart-btn" class="primary-btn">Try again ↻</button>
+      </div>
+      <div id="review-container" class="review hidden"></div>
+    </section>
+
+    <footer>© 2026 QuizMaster · Created using HTML, CSS & JavaScript</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
